@@ -1,8 +1,6 @@
-# Outer Wilds Mod Loader
-
 OWML makes mod development for Outer Wilds much easier, and lets us use many mods simultaneously. Hopefully this will encourage many people to make mods for this amazing game. OWML behaves similarly to SMAPI for Stardew Valley.
 
-## How it works
+# How it works
 
 OWML does the following:
 1. Shows the mods found in the Mods folder.
@@ -12,7 +10,7 @@ OWML does the following:
    1. Creates a new Unity game object containing the mod behaviour.
    2. Initializes the mod behaviour with a mod helper.
    
-## Sample mods
+# Sample mods
 
 Some mods are included as examples/inspiration. **They are all disabled by default. Enable in manifest.json.**
 
@@ -22,14 +20,14 @@ Some mods are included as examples/inspiration. **They are all disabled by defau
 |OWML.TestMod|Blows up the sun as soon as the player wakes up.|
 |OWML.LoadCustomAssets|Showcases loading of custom 3D objects and audio. Click the left mouse button to shoot rubber ducks.|
 
-## For players
+# For players
 
 1. Extract the OWML zip file anywhere you want.
 2. Check that the path to the game is correct in OWML.Config.json.
 3. Download mods and put them in the Mods folder. Make sure each mod has its own folder in Mods.
 4. Run OWML.Launcher.exe.
 
-## For modders
+# For modders
 
 Refer to the sample mods for examples.
 
@@ -42,11 +40,11 @@ Refer to the sample mods for examples.
     * UnityEngine.CoreModule.dll
     * More Unity DLLs if needed
 
-### More info
+## More info
 
 See [For modders](https://github.com/amazingalek/owml/wiki/For-modders).
 
-## Configuration
+# Configuration
 
 OWML is configured by OWML.Config.json:
 
@@ -66,19 +64,19 @@ Each mod is defined in a manifest.json file:
 |version|The version number.|
 |enabled|Whether or not the mod will be loaded.|
 
-## Compatibility
+# Compatibility
 
 * Tested with Outer Wilds 1.0.0, 1.0.2 and 1.0.3.
 * Currently Windows only.
 
-## Feedback
+# Feedback
 
 I'll be working tightly with the mod community to improve OWML and aid in mod development. 
 I'm Alek on the [Outer Wilds Discord](https://discord.gg/csKYR3w).
 
 Feature requests, bug reports and PRs are welcome on GitHub.
 
-## Credits
+# Credits
 
 * Outer Wilds: http://www.outerwilds.com
 * Outer Wilds on Discord: https://discord.gg/csKYR3w
