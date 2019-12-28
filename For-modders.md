@@ -100,6 +100,21 @@ var saveFile = ModHelper.Storage.Load<SaveFile>("savefile.json");
 ModHelper.Storage.Save(saveFile, "savefile.json");
 ~~~~
 
+# Manifest
+
+Add a manifest file called manifest.json. Example:
+
+~~~~
+{
+  "filename": "OWML.EnableDebugMode.dll",
+  "author": "Alek",
+  "name": "EnableDebugMode",
+  "uniqueName": "Alek.EnableDebugMode",
+  "version": "0.1",
+  "enabled": true
+}
+~~~~
+
 # Tips and tricks
 
 ## Multiple MonoBehaviours
@@ -154,19 +169,4 @@ var someBehaviour = GetComponent<SomeBehaviour>();
 var dict = new Dictionary<MonoBehaviour>();
 dict.Add(someBehaviour, 1337);
 var num = dict[someBehaviour];
-~~~~
-
-# Manifest
-
-Add a manifest file called manifest.json. Example:
-
-~~~~
-{
-  "filename": "OWML.EnableDebugMode.dll",
-  "author": "Alek",
-  "name": "EnableDebugMode",
-  "uniqueName": "Alek.EnableDebugMode",
-  "version": "0.1",
-  "enabled": true
-}
 ~~~~
