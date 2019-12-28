@@ -66,19 +66,13 @@ private void OnEvent(MonoBehaviour behaviour, Events ev)
 
 ModHelper.Assets lets you load assets at runtime. See the sample mod OWML.LoadCustomAssets.
 
-Put your custom assets in your mod folder, then load them like this:
+If you just want some simple stuff added to the game, like a simple 3D object or some audio: put your custom assets in your mod folder, then load them like this:
 ~~~~
 var duckAsset = ModHelper.Assets.Load3DObject("duck.obj", "duck.png");
 duckAsset.OnLoaded += duck => ...
 
 var audioAsset = ModHelper.Assets.LoadAudio("blaster-firing.wav");
 audioAsset.OnLoaded += audioSource => ...
-~~~~
-
-It's recommended to load custom assets at the start of the game, then copy/play when needed, like this:
-~~~~
-var duckCopy = Instantiate(_duck);
-_audio.Play();
 ~~~~
 
 Supported asset types:
@@ -89,7 +83,19 @@ Supported asset types:
 |Images|Most formats are supported, using Unity's [WWW](https://docs.unity3d.com/ScriptReference/WWW.html).|
 |Audio|Wav is supported using [WWW](https://docs.unity3d.com/ScriptReference/WWW.html). Mp3 is supported using [NAudio-Unity](https://github.com/WulfMarius/NAudio-Unity).|
 
-Support for more asset types is in progress.
+The mod helper also supports loading asset bundles. Create your own Unity project, pack your assets into an asset bundle, then put the bundle files into your mod folder and load them like this:
+~~~~
+var assetBundle = ModHelper.Assets.LoadBundle("cubebundle");
+var cube = assetBundle.LoadAsset<GameObject>("Cube");
+~~~~
+
+This allows for very complex stuff. [More info](https://docs.unity3d.com/Manual/AssetBundles-Workflow.html).
+
+In both cases it's recommended to load custom assets at the start of the game, then copy/play when needed, like this:
+~~~~
+var duckCopy = Instantiate(_duck);
+_audio.Play();
+~~~~
 
 # Load and save data
 
