@@ -70,7 +70,7 @@ ModHelper.Assets lets you load assets at runtime in two different ways: directly
 
 ## Direct import
 
-If you just want some simple stuff added to the game, like a simple 3D object or some audio: put your custom assets in your mod folder, then load them like this:
+If you just want to add some simple stuff to the game, like a simple 3D object or some audio, that's easy. Just put your custom assets in your mod folder, then load them like this:
 ~~~~
 var duckAsset = ModHelper.Assets.Load3DObject("duck.obj", "duck.png");
 duckAsset.OnLoaded += duck => ...
@@ -92,29 +92,24 @@ Supported asset types:
 The mod helper also supports loading asset bundles. This allows you to create complex stuff in your own Unity project and import them into OW.
 
 1. Create a Unity project in Unity 2018.1. (Asset Bundles were deprecated after that).
-2. Create whatever and make a prefab out of it.
-3. Click the prefab and find "Asset Bundle" in the lower right of the inspector.
-4. Create a new Asset Bundle: New..., give it a name, like whateverbundle.
-5. Install the Asset Bundle Browser: Window, Package Manager, All, Asset Bundle Browser, Install.
-6. Open Asset Bundle Browser: Window, Asset Bundle Browser.
-7. Build the bundle.
-8. Find the bundle files in your project folder, called whateverbundle and whateverbundle.manifest.
-9. Copy these files to your mod folder.
+2. Create what you want.
+3. Create an asset bundle:
+    1. Make a prefab out of it.
+    2. Click the prefab and find "Asset Bundle" at the bottom of the inspector.
+    3. Create a new Asset Bundle: New..., give it a name, like somebundle.
+    4. Install the Asset Bundle Browser: Window, Package Manager, All, Asset Bundle Browser, Install.
+    5. Open Asset Bundle Browser: Window, Asset Bundle Browser.
+    6. Build the bundle.
+4. Find the bundle files in your project folder, like somebundle and somebundle.manifest.
+5. Copy these files to your mod folder.
 
 Load assets from your asset bundle like this:
 ~~~~
-var assetBundle = ModHelper.Assets.LoadBundle("whateverbundle");
+var assetBundle = ModHelper.Assets.LoadBundle("somebundle");
 var something = assetBundle.LoadAsset<GameObject>("Whatever");
 ~~~~
 
-This allows for very complex stuff. [More info](https://docs.unity3d.com/Manual/AssetBundles-Workflow.html).
-
-In both cases it's recommended to load custom assets at the start of the game, then copy/play when needed, like this:
-~~~~
-var duckCopy = Instantiate(_duck);
-_audio.Play();
-var somethingCopy = Instantiate(something);
-~~~~
+[More info](https://docs.unity3d.com/Manual/AssetBundles-Workflow.html).
 
 # Load and save data
 
