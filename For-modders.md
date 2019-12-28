@@ -1,6 +1,4 @@
-# For modders
-
-## Get started
+# Get started
 
 1. Create a class library project targeting .Net Framework 3.5.
 2. Install the [OWML Nuget package](https://www.nuget.org/packages/OWML/).
@@ -11,7 +9,7 @@
 
 Inherit from ModBehaviour. You can have any number of classes/projects you want, but only one ModBehaviour per mod.
 
-## Magic methods
+# Magic methods
 
 ModBehaviour is a Unity MonoBehaviour. Unity will call whichever magic Unity methods are on there, such as Awake, Start, Update and FixedUpdate. See the [Unity doc](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html) for more info.
 
@@ -27,7 +25,7 @@ public class TestMod : ModBehaviour
 }
 ~~~~
 
-## Mod helper
+# Mod helper
 
 The mod helper contains useful helper classes:
 
@@ -43,7 +41,7 @@ The mod helper contains useful helper classes:
 
 Note: ModHelper can not be used in Awake, it's not initialized at that time.
 
-## Events
+# Events
 
 Start in your ModBehaviour will be called when the game starts (at the title menu), which is usually too early for what you want to do. The mod helper contains events we can use to know when certain things happen. Here we add an event for when Flashlight has started, which is after the player has "woken up":
 
@@ -64,7 +62,7 @@ private void OnEvent(MonoBehaviour behaviour, Events ev)
 }
 ~~~~
 
-## Load custom assets
+# Load custom assets
 
 ModHelper.Assets lets you load assets at runtime. See the sample mod OWML.LoadCustomAssets.
 
@@ -93,7 +91,7 @@ Supported asset types:
 
 Support for more asset types is in progress.
 
-## Load and save data
+# Load and save data
 
 Put a JSON file in your mod folder and load and save it like so:
 ~~~~
@@ -102,16 +100,16 @@ var saveFile = ModHelper.Storage.Load<SaveFile>("savefile.json");
 ModHelper.Storage.Save(saveFile, "savefile.json");
 ~~~~
 
-## Tips and tricks
+# Tips and tricks
 
-### Multiple MonoBehaviours
+## Multiple MonoBehaviours
 
 Your mod can contain more MonoBehaviors which can be added dynamically:
 ~~~~
 AddComponent<SomeBehaviour>();
 ~~~~
 
-### Listen for inputs
+## Listen for inputs
 ~~~~
 private void Update()
 {
@@ -122,11 +120,11 @@ private void Update()
 }
 ~~~~
 
-### Decompile the game
+## Decompile the game
 
 Use [dnSpy](https://github.com/0xd4d/dnSpy) to browse the game code and learn how the game ticks. Open {gamePath}\OuterWilds_Data\Managed\Assembly-CSharp.dll in dnSpy.
 
-### Reflection
+## Reflection
 
 Change private variables with [reflection](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/reflection). Example:
 ~~~~
@@ -140,14 +138,14 @@ var foo = behaviour.GetValue<string>("_foo");
 behaviour.SetValue<string>("_bar", foo);
 ~~~~
 
-### Patch game methods
+## Patch game methods
 
 Modify existing game methods with [Harmony](https://github.com/pardeike/Harmony). The mod helper contains a wrapper for Harmony, making some of the functionality easy to use. See the source code of HarmonyHelper and ModEvents. Here we remove the contents of DebugInputManagers Awake method which makes sure the debug mode isn't disabled:
 ~~~~
 ModHelper.HarmonyHelper.EmptyMethod<DebugInputManager>("Awake");
 ~~~~
 
-### Store extra info about objects
+## Store extra info about objects
 
 Unity takes care of comparing MonoBehaviours, so you can have a Dictionary with MonoBehaviours as keys, and whatever extra info as the values:
 
@@ -158,7 +156,7 @@ dict.Add(someBehaviour, 1337);
 var num = dict[someBehaviour];
 ~~~~
 
-## Manifest
+# Manifest
 
 Add a manifest file called manifest.json. Example:
 
