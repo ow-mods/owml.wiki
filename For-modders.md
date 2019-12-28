@@ -93,15 +93,16 @@ The mod helper also supports loading asset bundles. This allows you to create co
 
 1. Create a Unity project in Unity 2018.1. (Asset Bundles were deprecated after that).
 2. Create what you want.
-3. Create an asset bundle:
-    1. Make a prefab out of it.
+3. Create the asset bundle:
+    1. Make a prefab out of your stuff.
     2. Click the prefab and find "Asset Bundle" at the bottom of the inspector.
     3. Create a new Asset Bundle: New..., give it a name, like somebundle.
-    4. Install the Asset Bundle Browser: Window, Package Manager, All, Asset Bundle Browser, Install.
-    5. Open Asset Bundle Browser: Window, Asset Bundle Browser.
-    6. Build the bundle.
-4. Find the bundle files in your project folder, like somebundle and somebundle.manifest.
-5. Copy these files to your mod folder.
+4. Build the bundle: 
+    1. Install the Asset Bundle Browser: Window, Package Manager, All, Asset Bundle Browser, Install.
+    2. Open Asset Bundle Browser: Window, Asset Bundle Browser.
+    3. Click Build.
+6. Find the bundle files in your project folder, like somebundle and somebundle.manifest.
+6. Copy these files to your mod folder.
 
 Load assets from your asset bundle like this:
 ~~~~
@@ -109,7 +110,7 @@ var assetBundle = ModHelper.Assets.LoadBundle("somebundle");
 var something = assetBundle.LoadAsset<GameObject>("Whatever");
 ~~~~
 
-[More info](https://docs.unity3d.com/Manual/AssetBundles-Workflow.html).
+[More info about asset bundles](https://docs.unity3d.com/Manual/AssetBundles-Workflow.html).
 
 # Load and save data
 
