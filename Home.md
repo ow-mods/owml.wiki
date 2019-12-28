@@ -44,7 +44,7 @@ Refer to the sample mods for examples.
 
 ### More info
 
-See the "For modders" wiki page.
+See [For modders](https://github.com/amazingalek/owml/wiki/For-modders).
 
 ## Configuration
 
