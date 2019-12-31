@@ -133,6 +133,7 @@ Add a manifest file called manifest.json. Example:
   "name": "EnableDebugMode",
   "uniqueName": "Alek.EnableDebugMode",
   "version": "0.1",
+  "owmlVersion": "0.3.4",
   "enabled": true
 }
 ~~~~
