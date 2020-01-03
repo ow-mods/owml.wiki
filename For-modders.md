@@ -6,8 +6,18 @@
     * Assembly-CSharp.dll
     * UnityEngine.CoreModule.dll
     * More Unity DLLs if needed
+4. Inherit from ModBehaviour. 
 
-Inherit from ModBehaviour. You can have any number of classes/projects you want, but only one ModBehaviour per mod.
+You can have any number of classes/projects you want, but only one ModBehaviour per mod.
+
+# Sample mods
+
+Some mods are included as examples/inspiration. **They are all disabled by default. Enable in manifest.json.**
+
+|Sample mod|Description|
+|----------|-----------|
+|OWML.EnableDebugMode|Enables the built-in debug mode in the game. Highlights: cycle through debug UIs with F1, warp to planets with the number keys, and explode the sun with the End key.|
+|OWML.LoadCustomAssets|Showcases loading of custom 3D objects and audio. Click the left mouse button to shoot rubber ducks.|
 
 # Magic methods
 
