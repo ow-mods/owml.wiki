@@ -46,6 +46,7 @@ The mod helper contains useful helper classes:
 |Events|Allows listening to events, such as Awake and Start of MonoBehaviours. Uses HarmonyHelper.|
 |HarmonyHelper|Helper methods for Harmony, such as extending a method with another, and changing or removing the contents of a method.|
 |Assets|Loads custom 3D objects and audio.|
+|Menus|Add custom buttons to menus.|
 |Storage|Save and load data.|
 |?|More to come!|
 
@@ -137,6 +138,34 @@ var something = assetBundle.LoadAsset<GameObject>("Whatever");
 ~~~~
 
 [More info about asset bundles](https://docs.unity3d.com/Manual/AssetBundles-Workflow.html).
+
+# Customize menus
+
+With ModHelper.Menus you can add custom buttons to the main menu and pause menu.
+
+To add a button to the main menu:
+~~~~
+var owo = ModHelper.Menus.MainMenu.AddButton("OWO", 3);
+owo.onClick.AddListener(OnOwo);
+
+private void OnOwo()
+{
+    ModHelper.Console.WriteLine("OWO!");
+}
+~~~~
+
+The number (3 in this case) is the index of the button (3rd element in the list).
+
+The pause menu only exists after the game has loaded (player is awake). Wait until then and add button to the pause menu like this:
+~~~~
+var uwu = ModHelper.Menus.PauseMenu.AddButton("UWU", 3);
+uwu.onClick.AddListener(OnUwu);
+
+private void OnUwu()
+{
+    ModHelper.Console.WriteLine("UWU!");
+}
+~~~~
 
 # Load and save data
 
