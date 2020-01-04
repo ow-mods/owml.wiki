@@ -72,6 +72,21 @@ private void OnEvent(MonoBehaviour behaviour, Events ev)
 }
 ~~~~
 
+# Patch methods
+
+HarmonyHelper is a wrapper for Harmony, a library for patching C# methods in-memory. It contains the following helper methods:
+* AddPrefix: adds your method to the beginning of the method you want to patch.
+* AddPostfix: adds your method to the end of the method you want to patch.
+* Transpile: changes the original method.
+
+For all three methods, these are the arguments:
+* T: the class you want to patch.
+* methodName: the method you want to patch.
+* patchType: the type of your patch class.
+* patchMethodName: the name of your patch method in your patch class.
+
+See the [Harmony doc](https://github.com/pardeike/Harmony) and the implementation of [ModEvents](https://github.com/amazingalek/owml/blob/master/OWML.ModHelper.Events/ModEvents.cs) for examples. 
+
 # Load custom assets
 
 See the sample mod OWML.LoadCustomAssets.
