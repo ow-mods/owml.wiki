@@ -48,6 +48,7 @@ The mod helper contains useful helper classes:
 |Assets|Loads custom 3D objects and audio.|
 |Menus|Add custom buttons to menus.|
 |Storage|Save and load data.|
+|Config|The config for your mod, from config.json|
 |?|More to come!|
 
 Note: ModHelper can not be used in Awake, it's not initialized at that time.
@@ -175,6 +176,27 @@ var saveFile = ModHelper.Storage.Load<SaveFile>("savefile.json");
 ...
 ModHelper.Storage.Save(saveFile, "savefile.json");
 ~~~~
+
+# Mod config
+
+If your mod contains a config file, it can be used to configure your mod.
+
+When your mod is loaded, Configure will be called on it. It's a virtual (optional) method. Example:
+
+~~~~
+public override void Configure(IModConfig config)
+{
+    ToggleMusic(config.GetSetting<bool>("enableMusic"));
+    _isDucksEnabled = config.GetSetting<bool>("enableDucks");
+    _isCubesEnabled = config.GetSetting<bool>("enableCubes");
+}
+~~~~
+
+When mod config UI is implemented, Configure will also be called when OK'ing the menu.
+
+The config file (config.json) is generated based on a default config file (default-config), to avoid overwriting config when updating mods, and get new values from updates.
+
+Mods are intended to only provide the default config (default-config.json).
 
 # Manifest
 
