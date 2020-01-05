@@ -194,9 +194,9 @@ public override void Configure(IModConfig config)
 
 When mod config UI is implemented, Configure will also be called when OK'ing the menu.
 
-The config file (config.json) is generated based on a default config file (default-config), to avoid overwriting config when updating mods, and get new values from updates.
+The config file (config.json) is generated based on a default config file (default-config.json), to avoid overwriting config when updating mods, and get new values from updates.
 
-Mods are intended to only provide the default config (default-config.json).
+Mods are intended to only provide the default config file (default-config.json).
 
 # Manifest
 
