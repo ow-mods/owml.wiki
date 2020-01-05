@@ -198,6 +198,17 @@ The config file (config.json) is generated based on a default config file (defau
 
 Mods are intended to only provide the default config file (default-config.json).
 
+Example:
+~~~~
+{
+  "settings": {
+    "enableMusic": true,
+    "foo": "bar",
+    "owo": 1337
+  }
+}
+~~~~
+
 # Manifest
 
 Add a manifest file called manifest.json. Example:
