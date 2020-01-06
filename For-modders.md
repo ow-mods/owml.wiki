@@ -209,6 +209,8 @@ Example:
 }
 ~~~~
 
+Note: whole numbers are parsed as type *long* and decimal numbers are of type *double*.
+
 # Manifest
 
 Add a manifest file called manifest.json. Example:
