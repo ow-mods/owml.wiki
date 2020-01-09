@@ -155,7 +155,7 @@ private void OnOwo()
 }
 ~~~~
 
-The number (3 in this case) is the index of the button (3rd element in the list).
+The number (3 in this case) is the index of the button.
 
 The pause menu only exists after the game has loaded (player is awake). Wait until then and add button to the pause menu like this:
 ~~~~
@@ -167,6 +167,13 @@ private void OnUwu()
     ModHelper.Console.WriteLine("UWU!");
 }
 ~~~~
+
+The pause menu supports these methods/events:
+* Open()
+* Close()
+* Toggle()
+* OnOpen
+* OnClose
 
 # Load and save data
 
