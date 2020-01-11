@@ -48,10 +48,10 @@ The mod helper contains useful helper classes:
 |Assets|Loads custom 3D objects and audio.|
 |Menus|Add custom buttons to menus.|
 |Storage|Save and load data.|
-|Config|The config for your mod, from config.json|
+|Config|The config for your mod, from config.json or default-config.json.|
 |?|More to come!|
 
-Note: ModHelper can not be used in Awake, it's not initialized at that time.
+Note: ModHelper can not be used in Awake, it's not initialized yet at that time.
 
 # Events
 
@@ -87,7 +87,7 @@ For all three methods, these are the arguments:
 * patchType: the type of your patch class.
 * patchMethodName: the name of your patch method in your patch class.
 
-See the [Harmony doc](https://github.com/pardeike/Harmony) and the implementation of [ModEvents](https://github.com/amazingalek/owml/blob/master/OWML.ModHelper.Events/ModEvents.cs) for examples. 
+See the [Harmony doc](https://github.com/pardeike/Harmony) and the implementation of [ModEvents](https://github.com/amazingalek/owml/blob/master/OWML.ModHelper.Events/ModEvents.cs) for examples. See [this guide](https://gist.github.com/pardeike/c02e29f9e030e6a016422ca8a89eefc9) for transpiling.
 
 # Load custom assets
 
@@ -212,11 +212,14 @@ Example:
     "enableMusic": true,
     "foo": "bar",
     "owo": 1337
-  }
+  }, 
+  "requireVR": false
 }
 ~~~~
 
-Note: whole numbers are parsed as type *long* and decimal numbers are of type *double*.
+The settings list must be defined as in the example, but can have values of any types. Note: whole numbers are parsed as type *long* and decimal numbers are of type *double*.
+
+If at least one mod requires VR, OWML will patch the game to be "VR enabled".
 
 # Manifest
 
@@ -270,13 +273,6 @@ OWML.Events.dll contains extension methods for easy reflection. Get and set priv
 ~~~~
 var foo = behaviour.GetValue<string>("_foo");
 behaviour.SetValue<string>("_bar", foo);
-~~~~
-
-## Patch game methods
-
-Modify existing game methods with [Harmony](https://github.com/pardeike/Harmony). The mod helper contains a wrapper for Harmony, making some of the functionality easy to use. See the source code of HarmonyHelper and ModEvents. Here we remove the contents of DebugInputManagers Awake method which makes sure the debug mode isn't disabled:
-~~~~
-ModHelper.HarmonyHelper.EmptyMethod<DebugInputManager>("Awake");
 ~~~~
 
 ## Store extra info about objects
