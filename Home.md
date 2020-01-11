@@ -66,7 +66,7 @@ Each mod is defined in a manifest.json file:
 |version|The version number.|
 |owmlVersion|The version of OWML the mod was built for.|
 
-Each mod can be configured with an **optional** config.json file:
+Each mod can be configured with an **optional** config file:
 
 |Key|Description|
 |---|-----------|
@@ -87,7 +87,7 @@ Example:
 }
 ~~~~
 
-More info about config can be found [here](https://github.com/amazingalek/owml/wiki/For-modders#mod-config).
+Call the file **default-config.json**. It will be used to generate config.json if it doesn't exist. This way, config isn't overwritten when updating mods.
 
 ## Compatibility
 
