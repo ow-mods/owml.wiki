@@ -142,9 +142,16 @@ var something = assetBundle.LoadAsset<GameObject>("Whatever");
 
 # Customize menus
 
-With ModHelper.Menus you can add custom buttons to the main menu and pause menu.
+With ModHelper.Menus you can customize the main and pause menus.
 
-To add a button to the main menu:
+The main menu supports these methods:
+
+|Method/event|Description|
+|------------|-----------|
+|GetButtons()|Get the list of buttons in the menu.|
+|AddButton(string title, int index)|Adds a new button with the given title and index.|
+
+Example: add a button to the main menu with click event:
 ~~~~
 var owo = ModHelper.Menus.MainMenu.AddButton("OWO", 3);
 owo.onClick.AddListener(OnOwo);
@@ -155,25 +162,40 @@ private void OnOwo()
 }
 ~~~~
 
-The number (3 in this case) is the index of the button.
+The pause menu supports these same methods/events as the main menu, but also these:
 
-The pause menu only exists after the game has loaded (player is awake). Wait until then and add button to the pause menu like this:
+|Method/event|Description|
+|------------|-----------|
+|Open()|Open the menu.|
+|Close()|Close the menu.|
+|Toggle()|Opens if closed, and opposite.|
+|CreateCopy(string title)|Creates a copy of the menu with the given title.|
+|OnOpen|Event for when the menu opens.|
+|OnClose|Event for when the menu closes.|
+|OnInit|Event for when the menu is initialized.|
+
+The pause menu only exists after the solar system has loaded. Use the OnInit event to know when it has initialized.
+
+Example code which demonstrates adding a new button to the pause menu which when clicked opens a new menu:
 ~~~~
-var uwu = ModHelper.Menus.PauseMenu.AddButton("UWU", 3);
-uwu.onClick.AddListener(OnUwu);
-
-private void OnUwu()
+ModHelper.Menus.PauseMenu.OnInit += () =>
 {
-    ModHelper.Console.WriteLine("UWU!");
-}
+  var whatButton = ModHelper.Menus.PauseMenu.AddButton("O_O", 2);
+  whatButton.onClick.AddListener(() =>
+  {
+    var wutMenu = ModHelper.Menus.PauseMenu.CreateCopy("WUT");
+    var oldButtons = wutMenu.GetButtons();
+    wutMenu.AddButton("^_^", 0);
+    wutMenu.AddButton(">_>", 1);
+    wutMenu.AddButton("\\o/", 2);
+    wutMenu.Open();
+    foreach (var b in oldButtons)
+    {
+      b.gameObject.SetActive(false);
+    }
+  });
+};
 ~~~~
-
-The pause menu supports these methods/events:
-* Open()
-* Close()
-* Toggle()
-* OnOpen
-* OnClose
 
 # Load and save data
 
