@@ -162,12 +162,13 @@ private void DoMainMenuStuff()
 
 private void DoPauseMenuStuff()
 {
-    var button = ModHelper.Menus.PauseMenu.ResumeButton.Duplicate("OWO");
-    button.OnClick += () => ModHelper.Menus.PauseMenu.OptionsMenu.InputTab.Open();
+    var owoMenu = ModHelper.Menus.PauseMenu.Copy("OWO");
+    var openInputButton = ModHelper.Menus.PauseMenu.ResumeButton.Duplicate("OWO");
+    openInputButton.OnClick += () => owoMenu.Open();
 }
 ~~~~
 
-In the example, we add a button called "OWO" to the main and pause menus, which opens the input tab of the options menu when clicked.
+In the example, we add a button called "OWO" to the main menu which opens the input tab of the options menu when clicked, and another to the pause menu which opens a new menu with title "OWO", based on the pause menu. 
 
 A proper list of methods and events, as well as better examples, is coming soon.
 
