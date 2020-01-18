@@ -142,11 +142,9 @@ var something = assetBundle.LoadAsset<GameObject>("Whatever");
 
 # Customize menus
 
-With ModHelper.Menus you can customize the main and pause menus.
+With ModHelper.Menus you can interact with buttons and sub menus of the main menu and pause menu.
 
-You can interact with buttons and sub menus.
-
-Instead of listing the **very many** methods and events here's an example:
+Instead of listing the **very many** methods and events, here's an example:
 
 ~~~~
 private void Start()
