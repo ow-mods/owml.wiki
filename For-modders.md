@@ -144,58 +144,34 @@ var something = assetBundle.LoadAsset<GameObject>("Whatever");
 
 With ModHelper.Menus you can customize the main and pause menus.
 
-The main menu supports these methods:
+You can interact with buttons and sub menus.
 
-|Method/event|Description|
-|------------|-----------|
-|GetButtons()|Get the list of buttons in the menu.|
-|AddButton(string title, int index)|Adds a new button with the given title and index.|
+Instead of listing the **very many** methods and events here's an example:
 
-Example: add a button to the main menu with click event:
 ~~~~
-var owo = ModHelper.Menus.MainMenu.AddButton("OWO", 3);
-owo.onClick.AddListener(OnOwo);
-
-private void OnOwo()
+private void Start()
 {
-    ModHelper.Console.WriteLine("OWO!");
+    ModHelper.Menus.MainMenu.OnInit += DoMainMenuStuff;
+    DoMainMenuStuff();
+    ModHelper.Menus.PauseMenu.OnInit += DoPauseMenuStuff;
+}
+
+private void DoMainMenuStuff()
+{
+    var button = ModHelper.Menus.MainMenu.ResumeExpeditionButton.Duplicate("OWO");
+    button.OnClick += () => ModHelper.Menus.MainMenu.OptionsMenu.InputTab.Open();
+}
+
+private void DoPauseMenuStuff()
+{
+    var button = ModHelper.Menus.PauseMenu.ResumeButton.Duplicate("OWO");
+    button.OnClick += () => ModHelper.Menus.PauseMenu.OptionsMenu.InputTab.Open();
 }
 ~~~~
 
-The pause menu supports these same methods/events as the main menu, but also these:
+In the example, we add a button called "OWO" to the main and pause menus, which opens the input tab of the options menu when clicked.
 
-|Method/event|Description|
-|------------|-----------|
-|Open()|Open the menu.|
-|Close()|Close the menu.|
-|Toggle()|Opens if closed, and opposite.|
-|CreateCopy(string title)|Creates a copy of the menu with the given title.|
-|OnOpen|Event for when the menu opens.|
-|OnClose|Event for when the menu closes.|
-|OnInit|Event for when the menu is initialized.|
-
-The pause menu only exists after the solar system has loaded. Use the OnInit event to know when it has initialized.
-
-Example code which demonstrates adding a new button to the pause menu which when clicked opens a new menu:
-~~~~
-ModHelper.Menus.PauseMenu.OnInit += () =>
-{
-  var whatButton = ModHelper.Menus.PauseMenu.AddButton("O_O", 2);
-  whatButton.onClick.AddListener(() =>
-  {
-    var wutMenu = ModHelper.Menus.PauseMenu.CreateCopy("WUT");
-    var oldButtons = wutMenu.GetButtons();
-    wutMenu.AddButton("^_^", 0);
-    wutMenu.AddButton(">_>", 1);
-    wutMenu.AddButton("\\o/", 2);
-    wutMenu.Open();
-    foreach (var b in oldButtons)
-    {
-      b.gameObject.SetActive(false);
-    }
-  });
-};
-~~~~
+A proper list of methods and events, as well as better examples, is coming soon.
 
 # Load and save data
 
