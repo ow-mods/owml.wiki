@@ -170,6 +170,8 @@ private void DoPauseMenuStuff()
 
 In the example, we add a button called "OWO" to the main menu which opens the input tab of the options menu when clicked, and another to the pause menu which opens a new menu with title "OWO", based on the pause menu. 
 
+Note: the main menu is already loaded when the game starts. This is why we do menu stuff right away in the example, as well as when the main menu initializes, which happens if the game restarts.
+
 A proper list of methods and events, as well as better examples, is coming soon.
 
 # Load and save data
