@@ -207,6 +207,7 @@ Mods are intended to only provide the default config file (default-config.json).
 Example:
 ~~~~
 {
+  "enabled": true,
   "settings": {
     "enableMusic": true,
     "foo": "bar",
@@ -232,7 +233,6 @@ Add a manifest file called manifest.json. Example:
   "uniqueName": "Alek.EnableDebugMode",
   "version": "0.1",
   "owmlVersion": "0.3.4",
-  "enabled": true,
   "appIds": {
     "nexus": "1"
   }
