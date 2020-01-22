@@ -208,12 +208,12 @@ Example:
 ~~~~
 {
   "enabled": true,
+  "requireVR": false,
   "settings": {
     "enableMusic": true,
     "foo": "bar",
     "owo": 1337
-  }, 
-  "requireVR": false
+  }
 }
 ~~~~
 
