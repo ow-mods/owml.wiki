@@ -65,6 +65,7 @@ Each mod is defined in a manifest.json file:
 |uniqueName|Usually {author}.{uniqueName}.|
 |version|The version number.|
 |owmlVersion|The version of OWML the mod was built for.|
+|appIds|Ids of the mod on external sites, used for version checking.|
 
 Each mod can be configured with an **optional** config file:
 
