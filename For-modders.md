@@ -232,7 +232,10 @@ Add a manifest file called manifest.json. Example:
   "uniqueName": "Alek.EnableDebugMode",
   "version": "0.1",
   "owmlVersion": "0.3.4",
-  "enabled": true
+  "enabled": true,
+  "appIds": {
+    "nexus": "1"
+  }
 }
 ~~~~
 
