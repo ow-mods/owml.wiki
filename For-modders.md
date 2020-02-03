@@ -200,6 +200,8 @@ public override void Configure(IModConfig config)
 
 The config file (config.json) is generated based on a default config file (default-config.json), to avoid overwriting config when updating mods. Mods are intended to only provide the default config file (default-config.json).
 
+## Config menus
+
 A menu for your mod is automatically created based on your config file. Here's an example that uses various UI elements:
 
 ~~~~
