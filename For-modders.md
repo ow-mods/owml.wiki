@@ -206,11 +206,11 @@ A menu for your mod is automatically created based on your config file. Here's a
 
 ~~~~
 {
-  "enabled": true,
+  "enabled": true, // toggle
   "requireVR": false,
   "settings": {
     "enableMusic": true,
-    "enableDucks": {
+    "enableDucks": { // toggle with explicit labels
       "type": "toggle",
       "value": true,
       "yes": "Quack",
@@ -218,9 +218,9 @@ A menu for your mod is automatically created based on your config file. Here's a
       "title": "Enable Ducks"
     },
     "enableCubes": false,
-    "alphabet": "abc",
-    "speed": 10,
-    "power": {
+    "alphabet": "abc", // text input field
+    "speed": 10, // number input field
+    "power": { // slider
       "type": "slider",
       "value": 10,
       "min": 0,
