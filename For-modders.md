@@ -174,7 +174,31 @@ Note: the main menu is already loaded when the game starts. This is why we do me
 
 A proper list of methods and events, as well as better examples, is coming soon.
 
-# Mod config menu
+# Load and save data
+
+Put a JSON file in your mod folder and load and save it like so:
+~~~~
+var saveFile = ModHelper.Storage.Load<SaveFile>("savefile.json");
+...
+ModHelper.Storage.Save(saveFile, "savefile.json");
+~~~~
+
+# Mod config
+
+If your mod contains a config file, it can be used to configure your mod.
+
+When your mod is loaded, Configure will be called. It's a virtual (optional) method. Example:
+
+~~~~
+public override void Configure(IModConfig config)
+{
+    ToggleMusic(config.GetSettingsValue<bool>("enableMusic"));
+    _isDucksEnabled = config.GetSettingsValue<bool>("enableDucks");
+    _isCubesEnabled = config.GetSettingsValue<bool>("enableCubes");
+}
+~~~~
+
+The config file (config.json) is generated based on a default config file (default-config.json), to avoid overwriting config when updating mods. Mods are intended to only provide the default config file (default-config.json).
 
 A menu for your mod is automatically created based on your config file. Here's an example that uses various UI elements:
 
@@ -211,50 +235,7 @@ A menu for your mod is automatically created based on your config file. Here's a
 }
 ~~~~
 
-# Load and save data
-
-Put a JSON file in your mod folder and load and save it like so:
-~~~~
-var saveFile = ModHelper.Storage.Load<SaveFile>("savefile.json");
-...
-ModHelper.Storage.Save(saveFile, "savefile.json");
-~~~~
-
-# Mod config
-
-If your mod contains a config file, it can be used to configure your mod.
-
-When your mod is loaded, Configure will be called on it. It's a virtual (optional) method. Example:
-
-~~~~
-public override void Configure(IModConfig config)
-{
-    ToggleMusic(config.GetSetting<bool>("enableMusic"));
-    _isDucksEnabled = config.GetSetting<bool>("enableDucks");
-    _isCubesEnabled = config.GetSetting<bool>("enableCubes");
-}
-~~~~
-
-When mod config UI is implemented, Configure will also be called when OK'ing the menu.
-
-The config file (config.json) is generated based on a default config file (default-config.json), to avoid overwriting config when updating mods, and get new values from updates.
-
-Mods are intended to only provide the default config file (default-config.json).
-
-Example:
-~~~~
-{
-  "enabled": true,
-  "requireVR": false,
-  "settings": {
-    "enableMusic": true,
-    "foo": "bar",
-    "owo": 1337
-  }
-}
-~~~~
-
-The settings list must be defined as in the example, but can have values of any types. Note: whole numbers are parsed as type *long* and decimal numbers are of type *double*.
+When OK'ing the menu, Configure is called again.
 
 If at least one mod requires VR, OWML will patch the game to be "VR enabled".
 
