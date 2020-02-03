@@ -65,9 +65,8 @@ Each mod is defined in a manifest.json file:
 |uniqueName|Usually {author}.{uniqueName}.|
 |version|The version number.|
 |owmlVersion|The version of OWML the mod was built for.|
-|appIds|Ids of the mod on external sites, used for version checking.|
 
-Each mod can be configured with an **optional** config file:
+Each mod can be configured with an **optional** config.json file:
 
 |Key|Description|
 |---|-----------|
@@ -88,7 +87,7 @@ Example:
 }
 ~~~~
 
-Call the file **default-config.json**. It will be used to generate config.json if it doesn't exist. This way, config isn't overwritten when updating mods.
+More info about config can be found [here](https://github.com/amazingalek/owml/wiki/For-modders#mod-config).
 
 ## Compatibility
 
@@ -111,6 +110,7 @@ Feature requests, bug reports and PRs are welcome on GitHub.
 * [Outer Wilds on Reddit](https://www.reddit.com/r/outerwilds)
 * [SMAPI](https://smapi.io)
 * Texture_Turtle for graphics on [Nexus page](https://www.nexusmods.com/outerwilds/mods/1)
+* TAImatem and Raicuparta for research
 
 Dependencies:
 * [dnpatch](https://github.com/ioncodes/dnpatch)
