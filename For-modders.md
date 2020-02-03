@@ -174,6 +174,43 @@ Note: the main menu is already loaded when the game starts. This is why we do me
 
 A proper list of methods and events, as well as better examples, is coming soon.
 
+# Mod config menu
+
+A menu for your mod is automatically created based on your config file. Here's an example that uses various UI elements:
+
+~~~~
+{
+  "enabled": true,
+  "requireVR": false,
+  "settings": {
+    "enableMusic": true,
+    "enableDucks": {
+      "type": "toggle",
+      "value": true,
+      "yes": "Quack",
+      "no": "Queck",
+      "title": "Enable Ducks"
+    },
+    "enableCubes": false,
+    "alphabet": "abc",
+    "speed": 10,
+    "power": {
+      "type": "slider",
+      "value": 10,
+      "min": 0,
+      "max": 20
+    },
+    "enableSuperMode": {
+      "type": "toggle",
+      "value": true,
+      "yes": "Absolutely",
+      "no": "Na-ah!",
+      "title": "Enable Super Mode"
+    }
+  }
+}
+~~~~
+
 # Load and save data
 
 Put a JSON file in your mod folder and load and save it like so:
