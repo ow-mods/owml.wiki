@@ -125,7 +125,7 @@ The mod helper also supports loading asset bundles. This allows you to create co
     2. Click a prefab and find "Asset Bundle" at the bottom of the inspector.
     3. Create a new Asset Bundle: New..., give it a name, like somebundle.
     4. Make sure all prefabs are in this asset bundle.
-4. Build the bundle: https://docs.unity3d.com/Manual/AssetBundles-Workflow.html
+4. Build the bundle: https://docs.unity3d.com/2017.4/Documentation/Manual/AssetBundles-Workflow.html
 5. Find the bundle files in your project folder, like somebundle and somebundle.manifest.
 6. Copy these files to your mod folder.
 
