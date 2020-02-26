@@ -60,7 +60,7 @@ Start in your ModBehaviour will be called when the game starts (at the title men
 ~~~~
 private void Start()
 {
-	ModHelper.Events.AddEvent<Flashlight>(Events.AfterStart);
+	ModHelper.Events.Subscribe<Flashlight>(Events.AfterStart);
 	ModHelper.Events.OnEvent += OnEvent;
 }
 
