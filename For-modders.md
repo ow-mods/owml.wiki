@@ -12,12 +12,12 @@ You can have any number of classes/projects you want, but only one ModBehaviour 
 
 # Sample mods
 
-Some mods are included as examples/inspiration. **They are all disabled by default. Enable in manifest.json.**
+Some mods are included as examples/inspiration.
 
 |Sample mod|Description|
 |----------|-----------|
-|OWML.EnableDebugMode|Enables the built-in debug mode in the game. Highlights: cycle through debug UIs with F1, warp to planets with the number keys, and explode the sun with the End key.|
-|OWML.LoadCustomAssets|Showcases loading of custom 3D objects and audio. Click the left mouse button to shoot rubber ducks.|
+|OWML.EnableDebugMode|Enables the built-in debug mode in the game. Highlights: cycle through debug UIs with F1, warp to planets with the number keys, and explode the sun with the End key. Disabled by default.|
+|OWML.LoadCustomAssets|Showcases loading of custom 3D objects and audio. Click the left mouse button to shoot rubber ducks. This is included in source code, but not in releases. Enabled by default.|
 
 # Magic methods
 
