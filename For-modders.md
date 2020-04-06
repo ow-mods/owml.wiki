@@ -169,7 +169,7 @@ In the example, we add a button called "OWO" to the main menu which opens the in
 
 Note: the main menu is already loaded when the game starts. This is why we do menu stuff right away in the example, as well as when the main menu initializes, which happens if the game restarts.
 
-A proper list of methods and events, as well as better examples, is coming soon.
+A proper list of methods and events, as well as better examples, is coming at some point.
 
 # Load and save data
 
@@ -256,6 +256,8 @@ Add a manifest file called manifest.json. Example:
 }
 ~~~~
 
+If you add a Nexus app Id, OWML will check for newer versions of the mod.
+
 # Tips and tricks
 
 ## Multiple MonoBehaviours
@@ -265,20 +267,13 @@ Your mod can contain more MonoBehaviors which can be added dynamically:
 AddComponent<SomeBehaviour>();
 ~~~~
 
-## Listen for inputs
-~~~~
-private void Update()
-{
-	if (Input.GetKeyDown(DebugKeyCode.cycleGUIMode))
-	{
-		ModHelper.Console.WriteLine("F1 pressed!");
-	}
-}
-~~~~
-
 ## Decompile the game
 
 Use [dnSpy](https://github.com/0xd4d/dnSpy) to browse the game code and learn how the game ticks. Open {gamePath}\OuterWilds_Data\Managed\Assembly-CSharp.dll in dnSpy.
+
+## Extract Unity project
+
+Use a tool such as [UtinyRipper](https://github.com/mafaca/UtinyRipper) to convert the game back into a Unity project. It won't be in a runnable state, but you'll be able to poke around the scenes in the Unity editor. 
 
 ## Reflection
 
@@ -294,13 +289,32 @@ var foo = behaviour.GetValue<string>("_foo");
 behaviour.SetValue<string>("_bar", foo);
 ~~~~
 
-## Store extra info about objects
+## Interact with other mods
 
-Unity takes care of comparing MonoBehaviours, so you can have a Dictionary with MonoBehaviours as keys, and whatever extra info as the values:
+There's not yet any helper methods in OWML to interact with other mods directly, but until then you should be able to do it with reflection:
 
 ~~~~
-var someBehaviour = GetComponent<SomeBehaviour>();
-var dict = new Dictionary<MonoBehaviour>();
-dict.Add(someBehaviour, 1337);
-var num = dict[someBehaviour];
+var mod = GameObject.FindObjectsByType<ModBehaviour>().FirstOrDefault(x => x.name == "UniqueName"); // unique name from manifest
+if (mod != null) 
+{
+    // todo
+}
 ~~~~
+
+Call methods and get/set fields/properties with reflection. You can use extension methods in OWML for this:
+~~~~
+mod.Invoke("MethodName", 1337);
+var lol = mod.GetValue<SomeType>("fieldOrPropertyName");
+mod.SetValue("fieldOrPropertyName", 1337);
+~~~~
+
+# Wanna contribute to OWML?
+
+1. Clone or fork the repo from GitHub
+2. Fix the references* to Outer Wilds and Unity.
+3. Build with Visual Studio.
+4. Make a local release with createrelease.bat
+5. Test
+6. Make a PR
+
+*A note about the references: I have set up automatic build and deploy with Azure DevOps. For it to work I needed DevOps to have access to the DLLs for Outer Wilds and Unity, which should not be publicly shared. The way I solved this is with a private Nuget package containing these DLLs which only I and DevOps have access to. That's why references are broken for you. Contact me if this is an issue, and we'll sort it out.
