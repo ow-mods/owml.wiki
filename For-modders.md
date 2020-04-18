@@ -313,8 +313,8 @@ mod.SetValue("fieldOrPropertyName", 1337);
 1. Clone or fork the repo from GitHub
 2. Fix the references* to Outer Wilds and Unity.
 3. Build with Visual Studio.
-4. Make a local release with createrelease.bat
-5. Test
+4. Run createrelease.bat which creates a release to folder Release
+5. Test the release
 6. Make a PR
 
 *A note about the references: I have set up automatic build and deploy with Azure DevOps. For it to work I needed DevOps to have access to the DLLs for Outer Wilds and Unity, which should not be publicly shared. The way I solved this is with a private Nuget package containing these DLLs which only I and DevOps have access to. That's why references are broken for you. Contact me if this is an issue, and we'll sort it out.
