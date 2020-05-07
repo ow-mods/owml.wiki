@@ -49,6 +49,7 @@ The mod helper contains useful helper classes:
 |Menus|Add custom buttons to menus.|
 |Storage|Save and load data.|
 |Config|The config for your mod, from config.json or default-config.json.|
+|Interaction|Interact between mods.|
 |?|More to come!|
 
 Note: ModHelper can not be used in Awake, it's not initialized yet at that time.
@@ -250,6 +251,7 @@ Add a manifest file called manifest.json. Example:
   "uniqueName": "Alek.EnableDebugMode",
   "version": "0.1",
   "owmlVersion": "0.3.4",
+  "dependencies" : [ "Alek.LoadCustomAssets" ],
   "appIds": {
     "nexus": "1"
   }
@@ -291,22 +293,18 @@ behaviour.SetValue<string>("_bar", foo);
 
 ## Interact with other mods
 
-There's not yet any helper methods in OWML to interact with other mods directly, but until then you should be able to do it with reflection:
+You can use ModHelper.Interaction and ModBehaviour to interact between mods.
 
-~~~~
-var mod = GameObject.FindObjectsByType<ModBehaviour>().FirstOrDefault(x => x.name == "UniqueName"); // unique name from manifest
-if (mod != null) 
-{
-    // todo
-}
-~~~~
+* `ModHelper.Interaction.GetDependants(string dependancyUniqueName)` returns a list of all the mods that depend on the given mod.
+* `ModHelper.Interaction.GetDependencies(string uniqueName)` return a list of all the mods that the given mod depends on.
+* `ModHelper.Interaction.GetMod(string uniqueName)` returns the ModBehaviour of the given mod.
+* `ModHelper.Interaction.GetMod<T>(string uniqueName)` casts the given mod to the given interface.
+* `ModHelper.Interaction.GetMods()` returns a list of every loaded mods, even mods that are disabled.
+* `ModHelper.Interaction.ModExists()` returns true or false depending if a mod is loaded. (Not that it's enabled/disabled!)
 
-Call methods and get/set fields/properties with reflection. You can use extension methods in OWML for this:
-~~~~
-mod.Invoke("MethodName", 1337);
-var lol = mod.GetValue<SomeType>("fieldOrPropertyName");
-mod.SetValue("fieldOrPropertyName", 1337);
-~~~~
+In your mod, you can also do...
+* `base.GetDependants()` - Returns a list of all the mods that depend on the current mod.
+* `base.GetDependencies()` - Returns a list of the current mod's dependencies.
 
 # Wanna contribute to OWML?
 
