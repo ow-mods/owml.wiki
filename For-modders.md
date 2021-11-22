@@ -1,6 +1,8 @@
 # Get started
+Use the [Outer Wilds Mod Template](https://github.com/Raicuparta/ow-mod-template) to create a new mod project. Follow the instructions in the [readme](https://github.com/Raicuparta/ow-mod-template#readme) to get started with it.
 
-1. Create a class library project targeting .Net Framework 3.5.
+If you don't want to use the template, you can create the project from scratch:
+1. Create a class library project targeting .Net Framework 4.8.
 2. Install the [OWML Nuget package](https://www.nuget.org/packages/OWML/).
 3. Reference the following files in {gamePath}\OuterWilds_Data\Managed:
     * Assembly-CSharp.dll
