@@ -253,14 +253,9 @@ Add a manifest file called manifest.json. Example:
   "uniqueName": "Alek.EnableDebugMode",
   "version": "0.1",
   "owmlVersion": "0.3.4",
-  "dependencies" : [ "Alek.LoadCustomAssets" ],
-  "appIds": {
-    "nexus": "1"
-  }
+  "dependencies" : [ "Alek.LoadCustomAssets" ]
 }
 ~~~~
-
-If you add a Nexus app Id, OWML will check for newer versions of the mod.
 
 # Tips and tricks
 
