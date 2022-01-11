@@ -118,14 +118,14 @@ Supported asset types:
 
 The mod helper also supports loading asset bundles. This allows you to create complex stuff in your own Unity project and import it into OW. With this approach, there's no limit to what you can load into the game.
 
-1. Create a Unity project in Unity 2017.4.
+1. Create a Unity project in Unity 2019.4.27.
 2. Create what you want.
 3. Create the asset bundle:
     1. Make prefabs out of your stuff.
     2. Click a prefab and find "Asset Bundle" at the bottom of the inspector.
     3. Create a new Asset Bundle: New..., give it a name, like somebundle.
     4. Make sure all prefabs are in this asset bundle.
-4. Build the bundle: https://docs.unity3d.com/2017.4/Documentation/Manual/AssetBundles-Workflow.html
+4. Build the bundle: https://docs.unity3d.com/2019.4/Documentation/Manual/AssetBundles-Workflow.html
 5. Find the bundle files in your project folder, like somebundle and somebundle.manifest.
 6. Copy these files to your mod folder.
 
