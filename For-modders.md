@@ -52,27 +52,6 @@ The mod helper contains useful helper classes:
 
 Note: ModHelper can not be used in Awake, it's not initialized yet at that time.
 
-# Events
-
-Start in your ModBehaviour will be called when the game starts (at the title menu), which is usually too early for what you want to do. The mod helper contains events we can use to know when certain things happen. Here we add an event for when Flashlight has started, which is after the player has "woken up":
-
-~~~~cs
-private void Start()
-{
-	ModHelper.Events.Subscribe<Flashlight>(Events.AfterStart);
-	ModHelper.Events.OnEvent += OnEvent;
-}
-
-private void OnEvent(MonoBehaviour behaviour, Events ev)
-{
-	ModHelper.Console.WriteLine("Behaviour name: " + behaviour.name);
-	if (behaviour.GetType() == typeof(Flashlight) && ev == Events.AfterStart)
-	{
-		ModHelper.Console.WriteLine("Flashlight has started!");
-	}
-}
-~~~~
-
 # Patch methods
 
 HarmonyHelper is a wrapper for [HarmonyX](https://github.com/BepInEx/HarmonyX), a library for patching C# methods in-memory. It contains the following helper methods:
@@ -87,6 +66,33 @@ For all three methods, these are the arguments:
 * patchMethodName: the name of your patch method in your patch class.
 
 See the [HarmonyX documentation](https://github.com/BepInEx/HarmonyX/wiki) and the implementation of [ModEvents](https://github.com/amazingalek/owml/blob/master/src/OWML.ModHelper.Events/ModEvents.cs) for examples. See [this guide](https://gist.github.com/pardeike/c02e29f9e030e6a016422ca8a89eefc9) for transpiling.
+
+# Events
+
+If the patch methods seem too complicated for you, you can try using OWML's event helper, which allows you to attach events to some common Unity lifecycle methods. It's recommended that you stick to the patch methods if you're able to, but this event helper can be of use if you only have some simple cases to handle.
+
+Start in your ModBehaviour will be called when the game starts (at the title menu), which is usually too early for what you want to do. The mod helper contains events we can use to know when certain things happen. Here we add an event for when Flashlight has started, which would be useful if we want to make a mod that depends on the flashlight (for instance, a mod to change the flashlight behavior):
+
+~~~~cs
+private void Start()
+{
+	ModHelper.Events.Subscribe<Flashlight>(Events.AfterStart);
+	ModHelper.Events.OnEvent += OnEvent;
+}
+
+// This gets called for all subscribed events.
+private void OnEvent(MonoBehaviour behaviour, Events ev)
+{
+	ModHelper.Console.WriteLine("Behaviour name: " + behaviour.name);
+
+        // We filter for the specific event we're interested in.
+	if (behaviour.GetType() == typeof(Flashlight) && ev == Events.AfterStart)
+	{
+                Here we can have our code that modifies the flashlight behavior.
+		ModHelper.Console.WriteLine("Flashlight has started!");
+	}
+}
+~~~~
 
 # Load custom assets
 
