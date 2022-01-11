@@ -4,7 +4,7 @@ Use the [Outer Wilds Mod Template](https://github.com/Raicuparta/ow-mod-template
 If you don't want to use the template, you can create the project from scratch:
 1. Create a class library project targeting .Net Framework 4.8.
 2. Install the [OWML Nuget package](https://www.nuget.org/packages/OWML/).
-3. Install the [OuterWildsGameLibs Nuget package](https://www.nuget.org/packages/OuterWildsGameLibs/)
+3. Install the [OuterWildsGameLibs Nuget package](https://www.nuget.org/packages/OuterWildsGameLibs/).
 4. Inherit from ModBehaviour.
 
 You can have any number of classes/projects you want, but only one ModBehaviour per mod.
@@ -266,13 +266,17 @@ AddComponent<SomeBehaviour>();
 
 Use [dnSpy](https://github.com/0xd4d/dnSpy) to browse the game code and learn how the game ticks. Open {gamePath}\OuterWilds_Data\Managed\Assembly-CSharp.dll in dnSpy.
 
+## Use the publicized assembiles to read/write private fields
+
+By using the [OuterWildsGameLibs Nuget package](https://www.nuget.org/packages/OuterWildsGameLibs/), all private methods and properties will be converted to public. This way, you can read and write to them without using costly reflection. To allow for this, you'll need to edit your project settings in Visual Studio and enable the "Allow unsafe code" checkbox. You can find this option in the project properties, under each configuration (Debug / Release). Make sure to change it for both configurations.
+
 ## Extract Unity project
 
 Use a tool such as [UtinyRipper](https://github.com/mafaca/UtinyRipper) to convert the game back into a Unity project. It won't be in a runnable state, but you'll be able to poke around the scenes in the Unity editor. 
 
 ## Reflection
 
-Change private variables with [reflection](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/reflection). Example:
+The [OuterWildsGameLibs Nuget package](https://www.nuget.org/packages/OuterWildsGameLibs/) only publicizes the Outer Wilds libraries. Default Unity libraries aren't publicized. If you need to read/write private stuff in those, you'll need to use [reflection](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/reflection). Example:
 ~~~~
 typeof(GUIMode).GetAnyField("_renderMode").SetValue(null, _renderValue);
 ~~~~
