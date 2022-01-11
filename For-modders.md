@@ -4,11 +4,8 @@ Use the [Outer Wilds Mod Template](https://github.com/Raicuparta/ow-mod-template
 If you don't want to use the template, you can create the project from scratch:
 1. Create a class library project targeting .Net Framework 4.8.
 2. Install the [OWML Nuget package](https://www.nuget.org/packages/OWML/).
-3. Reference the following files in {gamePath}\OuterWilds_Data\Managed:
-    * Assembly-CSharp.dll
-    * UnityEngine.CoreModule.dll
-    * More Unity DLLs if needed
-4. Inherit from ModBehaviour. 
+3. Install the [OuterWildsGameLibs Nuget package](https://www.nuget.org/packages/OuterWildsGameLibs/)
+4. Inherit from ModBehaviour.
 
 You can have any number of classes/projects you want, but only one ModBehaviour per mod.
 
