@@ -24,7 +24,7 @@ ModBehaviour is a Unity MonoBehaviour. Unity will call whichever magic Unity met
 
 Your initial logic goes in Start, called by Unity. You'll have access to the mod helper at that time. Example:
 
-~~~~
+~~~~cs
 public class TestMod : ModBehaviour
 {
     private void Start()
@@ -57,7 +57,7 @@ Note: ModHelper can not be used in Awake, it's not initialized yet at that time.
 
 Start in your ModBehaviour will be called when the game starts (at the title menu), which is usually too early for what you want to do. The mod helper contains events we can use to know when certain things happen. Here we add an event for when Flashlight has started, which is after the player has "woken up":
 
-~~~~
+~~~~cs
 private void Start()
 {
 	ModHelper.Events.Subscribe<Flashlight>(Events.AfterStart);
@@ -98,7 +98,7 @@ ModHelper.Assets lets you load assets at runtime in two different ways: directly
 ## Direct import
 
 If you just want to add some simple stuff to the game, like a simple 3D object or some audio, that's easy. Just put your custom assets in your mod folder, then load them like this:
-~~~~
+~~~~cs
 var duckAsset = ModHelper.Assets.Load3DObject("duck.obj", "duck.png");
 duckAsset.OnLoaded += duck => ...
 
@@ -130,7 +130,7 @@ The mod helper also supports loading asset bundles. This allows you to create co
 6. Copy these files to your mod folder.
 
 Load assets from your asset bundle like this:
-~~~~
+~~~~cs
 var assetBundle = ModHelper.Assets.LoadBundle("somebundle");
 var something = assetBundle.LoadAsset<GameObject>("Whatever");
 ~~~~
@@ -143,7 +143,7 @@ With ModHelper.Menus you can interact with buttons and sub menus of the main men
 
 Instead of listing the **very many** methods and events, here's an example:
 
-~~~~
+~~~~cs
 private void Start()
 {
     ModHelper.Menus.MainMenu.OnInit += DoMainMenuStuff;
@@ -174,7 +174,7 @@ A proper list of methods and events, as well as better examples, is coming at so
 # Load and save data
 
 Put a JSON file in your mod folder and load and save it like so:
-~~~~
+~~~~cs
 var saveFile = ModHelper.Storage.Load<SaveFile>("savefile.json");
 ...
 ModHelper.Storage.Save(saveFile, "savefile.json");
@@ -186,7 +186,7 @@ If your mod contains a config file, it can be used to configure your mod.
 
 When your mod is loaded, Configure will be called. It's a virtual (optional) method. Example:
 
-~~~~
+~~~~cs
 public override void Configure(IModConfig config)
 {
     ToggleMusic(config.GetSettingsValue<bool>("enableMusic"));
@@ -201,7 +201,7 @@ The config file (config.json) is generated based on a default config file (defau
 
 A menu for your mod is automatically created based on your config file. Here's an example that uses various UI elements:
 
-~~~~
+~~~~js
 {
   "enabled": true, // toggle
   "settings": {
@@ -241,7 +241,7 @@ If at least one mod requires VR, OWML will patch the game to be "VR enabled".
 
 Add a manifest file called manifest.json. Example:
 
-~~~~
+~~~~js
 {
   "filename": "OWML.EnableDebugMode.dll",
   "author": "Alek",
@@ -258,7 +258,7 @@ Add a manifest file called manifest.json. Example:
 ## Multiple MonoBehaviours
 
 Your mod can contain more MonoBehaviors which can be added dynamically:
-~~~~
+~~~~cs
 AddComponent<SomeBehaviour>();
 ~~~~
 
@@ -277,13 +277,13 @@ Use a tool such as [UtinyRipper](https://github.com/mafaca/UtinyRipper) to conve
 ## Reflection
 
 The [OuterWildsGameLibs Nuget package](https://www.nuget.org/packages/OuterWildsGameLibs/) only publicizes the Outer Wilds libraries. Default Unity libraries aren't publicized. If you need to read/write private stuff in those, you'll need to use [reflection](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/reflection). Example:
-~~~~
+~~~~cs
 typeof(GUIMode).GetAnyField("_renderMode").SetValue(null, _renderValue);
 ~~~~
 
 OWML.Events.dll contains extension methods for easy reflection. Get and set private variables like this:
 
-~~~~
+~~~~cs
 var foo = behaviour.GetValue<string>("_foo");
 behaviour.SetValue<string>("_bar", foo);
 ~~~~
