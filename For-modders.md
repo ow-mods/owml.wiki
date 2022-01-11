@@ -204,7 +204,6 @@ A menu for your mod is automatically created based on your config file. Here's a
 ~~~~
 {
   "enabled": true, // toggle
-  "requireVR": false,
   "settings": {
     "enableMusic": true,
     "enableDucks": { // toggle with explicit labels
