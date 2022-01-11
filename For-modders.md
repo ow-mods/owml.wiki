@@ -49,7 +49,6 @@ The mod helper contains useful helper classes:
 |Storage|Save and load data.|
 |Config|The config for your mod, from config.json or default-config.json.|
 |Interaction|Interact between mods.|
-|?|More to come!|
 
 Note: ModHelper can not be used in Awake, it's not initialized yet at that time.
 
