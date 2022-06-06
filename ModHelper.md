@@ -1,7 +1,5 @@
 # ModHelper
 
-Accessed by ModBehaviour.ModHelper.
-
 This is the class which mods use to interact with OWML. Every mod is given its own ModHelper instance.
 
 ## Properties :
