@@ -3,7 +3,7 @@
 The base class for all mods.
 
 ## Properties
-- IModHelper `ModHelper`
+- [IModHelper](https://github.com/amazingalek/owml/wiki/ModHelper) `ModHelper`
 - object `Api`
 
 ## Public Methods
