@@ -12,5 +12,5 @@ This is the class which mods use to interact with OWML. Every mod is given its o
 - IModMenus `Menus`
 - IModManifest `Manifest`
 - IModConfig `Config`
-- IOwmlConfig `OwmlConfig`
+- [IOwmlConfig](https://github.com/amazingalek/owml/wiki/OwmlConfig) `OwmlConfig`
 - IModInteraction `Interaction`
